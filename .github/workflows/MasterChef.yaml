@@ -36,7 +36,8 @@ jobs:
       - name: Package webapp
         run: cd publish && zip -r ../masterchef.zip .
 
-      - name: Upload webapp package
+        
+        - name: Upload webapp package
         uses: actions/upload-artifact@v4
         with:
           name: webapp
@@ -62,3 +63,14 @@ jobs:
           --resource-group "$AZURE_RESOURCE_GROUP"
           --template-file main.bicep
           --parameters webAppName=masterchefprod
+
+      - name: Deploy webapp
+        env:
+            AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: >-
+            az webapp deploy
+            --resource-group "$AZURE_RESOURCE_GROUP"
+            --name masterchefprod
+            --src-path masterchef.zip
+            --type zip
+            --parameters webAppName=masterchefprod
