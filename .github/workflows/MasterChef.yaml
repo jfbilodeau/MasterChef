@@ -37,7 +37,7 @@ jobs:
         run: cd publish && zip -r ../masterchef.zip .
 
         
-        - name: Upload webapp package
+      - name: Upload webapp package
         uses: actions/upload-artifact@v4
         with:
           name: webapp
