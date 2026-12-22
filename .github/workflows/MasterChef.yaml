@@ -64,6 +64,12 @@ jobs:
           --template-file main.bicep
           --parameters webAppName=masterchefprod
 
+      - name: Download webapp package
+        uses: actions/download-artifact@v4
+        with:
+          name: webapp
+          path: masterchef.zip
+
       - name: Deploy webapp
         env:
             AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
