@@ -62,7 +62,7 @@ jobs:
           az deployment group create
           --resource-group "$AZURE_RESOURCE_GROUP"
           --template-file main.bicep
-          --parameters webAppName=masterchefprod
+          --parameters "webAppName=masterchefprod"
 
       - name: Download webapp package
         uses: actions/download-artifact@v4
@@ -79,4 +79,3 @@ jobs:
             --name masterchefprod
             --src-path masterchef.zip
             --type zip
-            --parameters "webAppName=masterchefprod"
