@@ -64,6 +64,19 @@ jobs:
           --template-file main.bicep
           --parameters "webAppName=masterchefprod"
 
+  deploy-app:
+      runs-on: ubuntu-latest
+
+      needs: 
+        - build-and-test
+        - deploy-infrastructure
+
+      steps:
+      - name: Sign in to Azure
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
       - name: Download webapp package
         uses: actions/download-artifact@v4
         with:
