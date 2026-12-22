@@ -30,6 +30,18 @@ jobs:
       - name: Test
         run: dotnet test MasterChef.csproj --configuration Release --no-build
 
+      - name: Publish webapp
+        run: dotnet publish MasterChef.csproj --configuration Release --no-build --output ./publish
+
+      - name: Package webapp
+        run: cd publish && zip -r ../masterchef.zip .
+
+      - name: Upload webapp package
+        uses: actions/upload-artifact@v4
+        with:
+          name: webapp
+          path: masterchef.zip
+
   deploy-infrastructure:
     runs-on: ubuntu-latest
 
