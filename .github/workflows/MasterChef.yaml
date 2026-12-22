@@ -73,4 +73,4 @@ jobs:
             --name masterchefprod
             --src-path masterchef.zip
             --type zip
-            --parameters webAppName=masterchefprod
+            --parameters "webAppName=masterchefprod"
